@@ -1243,7 +1243,7 @@
     }
 
     function onMissaDateInput(value) {
-      if (!value) return;
+      if (!value) { setMissaDateUI(VIEW_DATE); return; }
       showMissaDate(value, false);
     }
 
