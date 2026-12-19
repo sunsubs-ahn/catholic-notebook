@@ -1,5 +1,5 @@
 /* 나의 가톨릭 수첩 service worker - offline cache */
-const CACHE_NAME = "catholic-notebook-v1";
+const CACHE_NAME = "catholic-notebook-v2";
 const PRECACHE = [
   "./",
   "./index.html",
