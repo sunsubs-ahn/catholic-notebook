@@ -1628,14 +1628,49 @@
 
 [식사 후 기도]
 전능하신 하느님, 주님께서 베풀어 주신 모든 은혜에 감사하나이다. 영원히 살아 계시며 다스리시는 주님, 찬미받으소서. ◎ 아멘.`
+      },
+      {
+        id: 'future-spouse',
+        title: '미래의 배우자를 위한 기도',
+        category: '가정 기도 (가톨릭 굿뉴스)',
+        body: `모든 사랑의 근원이신 주님,
+언제나 빛과 도움이 되어주시는 당신께 감사드립니다.
+
+미래의 삶을 계획하는 중요한 여정에서
+제 인생의 동반자가 될 사람을 지혜롭게 선택할 수 있도록
+은총의 빛을 비추어주시고
+겸손하고 진실된 마음을 간직하여
+새로운 만남이 당신의 부르심에 대한
+합당한 응답이 되도록 이끌어주소서.
+
+성모 마리아와 성 요셉,
+저와 미래의 배우자가 변함없는 사랑으로 하나 되어
+성가정의 모범을 따르는 삶을 살 수 있도록 전구해주소서.
+
+우리 주 그리스도를 통하여 비나이다.
+아멘.`
       }
     ];
 
     function getPrayersList() {
       const savedOrder = localStorage.getItem('prayers_custom_list');
       if (savedOrder) {
-        try { return JSON.parse(savedOrder); } catch (e) {}
+        try {
+          const list = JSON.parse(savedOrder);
+          if (Array.isArray(list) && !localStorage.getItem('prayers_migrated_future_spouse_v1')) {
+            if (!list.some(p => p && p.id === 'future-spouse')) {
+              const spousePrayer = DEFAULT_PRAYERS.find(p => p.id === 'future-spouse');
+              if (spousePrayer) {
+                list.push(spousePrayer);
+                localStorage.setItem('prayers_custom_list', JSON.stringify(list));
+              }
+            }
+            localStorage.setItem('prayers_migrated_future_spouse_v1', '1');
+          }
+          return list;
+        } catch (e) {}
       }
+      localStorage.setItem('prayers_migrated_future_spouse_v1', '1');
       return DEFAULT_PRAYERS;
     }
 
