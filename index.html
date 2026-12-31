@@ -465,6 +465,42 @@
       text-decoration: underline;
     }
 
+    .bible-verse.bookmarked {
+      background: var(--sage-bg);
+    }
+
+    .bible-verse.bookmarked .bible-vnum::before {
+      content: "⭐ ";
+      font-size: 13px;
+    }
+
+    .bible-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(28px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bible-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* 공통 카드 */
     .card {
       background: var(--surface);
@@ -2252,12 +2288,19 @@
         bibleState.loaded = true;
         bibleState.lastBlocks = data.blocks;
 
+        const bmSet = new Set(
+          CatholicBible.loadBookmarks()
+            .filter(item => item.code === book.code && item.chapter === bibleState.chapter)
+            .map(item => item.verse)
+        );
+
         contentEl.innerHTML = data.blocks.map(blk => {
           if (blk.type === 'heading') {
             return `<div class="bible-heading">${escapeHtml(blk.text)}</div>`;
           }
           const isHi = bibleState.vStart !== null && blk.num >= bibleState.vStart && blk.num <= (bibleState.vEnd || bibleState.vStart);
-          return `<div class="bible-verse ${isHi ? 'highlight' : ''}" data-v="${blk.num}" onclick="onBibleVerseTap(${blk.num})">` +
+          const isBm = bmSet.has(blk.num);
+          return `<div class="bible-verse ${isHi ? 'highlight' : ''} ${isBm ? 'bookmarked' : ''}" data-v="${blk.num}" onclick="onBibleVerseTap(${blk.num})">` +
             `<span class="bible-vnum">${blk.num}</span>` +
             `<span class="bible-vtext">${escapeHtml(blk.text)}</span>` +
             `</div>`;
@@ -2282,6 +2325,23 @@
       }
     }
 
+    let _bibleToastTimer = null;
+    function showBibleToast(msg) {
+      let el = document.getElementById('bibleToast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'bibleToast';
+        el.className = 'bible-toast';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.classList.add('show');
+      if (_bibleToastTimer) clearTimeout(_bibleToastTimer);
+      _bibleToastTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2200);
+    }
+
     function onBibleVerseTap(vnum) {
       const book = CatholicBible.findBook(bibleState.code);
       const blk = bibleState.lastBlocks.find(b => b.type === 'verse' && b.num === vnum);
@@ -2302,15 +2362,17 @@
           verse: vnum,
           text: blk.text
         });
-        CatholicBible.saveBookmarks(list.slice(0, 50));
+        CatholicBible.saveBookmarks(list.slice(0, 200));
         renderBibleBookmarks();
+        const verseEl = document.querySelector(`#bibleContent .bible-verse[data-v="${vnum}"]`);
+        if (verseEl) verseEl.classList.add('bookmarked');
       }
+      const msg = exists
+        ? `📋 ${ref} 말씀을 복사했어요!`
+        : `⭐ ${ref} 책갈피 저장·복사! (${CatholicBible.loadBookmarks().length}개)`;
+      showBibleToast(msg);
       const statusEl = document.getElementById('bibleStatus');
-      if (statusEl) {
-        statusEl.textContent = exists
-          ? `📋 ${ref} 말씀을 복사했어요!`
-          : `⭐ ${ref} 말씀을 책갈피에 저장하고 복사했어요!`;
-      }
+      if (statusEl) statusEl.textContent = msg;
     }
 
     function renderBibleBookmarks() {
@@ -2347,9 +2409,15 @@
     }
 
     function removeBibleBookmark(id) {
+      const target = CatholicBible.loadBookmarks().find(item => item.id === id);
       const list = CatholicBible.loadBookmarks().filter(item => item.id !== id);
       CatholicBible.saveBookmarks(list);
       renderBibleBookmarks();
+      if (target && target.code === bibleState.code && target.chapter === bibleState.chapter) {
+        const verseEl = document.querySelector(`#bibleContent .bible-verse[data-v="${target.verse}"]`);
+        if (verseEl) verseEl.classList.remove('bookmarked');
+      }
+      showBibleToast(`🗑️ 책갈피를 삭제했어요 (${list.length}개)`);
     }
 
     // 탭 전환 시 성경 탭 최초 진입이면 자동 로드
