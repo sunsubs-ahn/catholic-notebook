@@ -170,8 +170,8 @@
     var idx = content.indexOf(marker);
     if (idx !== -1) content = content.slice(idx + marker.length);
 
-    // 하단 저작권·푸터 컷
-    var footerIdx = content.search(/\n-\s*어문 저작물|\n©\s*Catholic Conference/);
+    // 하단 저작권·푸터 컷 (주교회의 - 또는 * 목록 모두 처리)
+    var footerIdx = content.search(/\n[-*]\s*어문 저작물|\n©\s*Catholic Conference|\*\s*어문 저작물/);
     if (footerIdx !== -1) content = content.slice(0, footerIdx);
 
     var lines = content.split(/\r?\n/);
@@ -207,6 +207,7 @@
       }
       // 불필요한 링크/내비게이션 스킵
       if (/^\[.*?\]\(https?:\/\/bible\.cbck\.or\.kr/.test(ln)) continue;
+      if (/^(\*\s*어문 저작물|메뉴$|성경$)/.test(ln)) break;
 
       if (currentVerse) {
         currentVerse.text += (currentVerse.text ? '\n' : '') + ln;
