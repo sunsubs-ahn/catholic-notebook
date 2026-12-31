@@ -1137,7 +1137,7 @@
           <button class="btn-primary" onclick="runBibleSearch()">찾기</button>
         </div>
         <div class="bible-test-toggle">
-          <button type="button" class="bible-test-btn active" id="bibleTestOT" onclick="setBibleTest('OT')">구약 46권</button>
+          <button type="button" class="bible-test-btn" id="bibleTestOT" onclick="setBibleTest('OT')">구약 46권</button>
           <button type="button" class="bible-test-btn" id="bibleTestNT" onclick="setBibleTest('NT')">신약 27권</button>
         </div>
         <div class="bible-select-row">
@@ -2066,67 +2066,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 초기 렌더링
-    (function init() {
-      if (window.initialData) {
-        applyInitialPayload(window.initialData);
-      }
-      // 기기 시계 기준 오늘 날짜로 맞춘다 (서버가 없으므로 앱이 직접 계산)
-      const todayNow = seoulDateStr();
-      if (todayNow) TODAY_KEY = todayNow;
-      VIEW_DATE = TODAY_KEY;
-      refreshSundaysList();
-
-      setMissaDateUI(VIEW_DATE);
-      const dateLabelEl = document.getElementById('todayDateLabel');
-      if (dateLabelEl && window.MissaParser) {
-        dateLabelEl.textContent = MissaParser.formatDateLabel(VIEW_DATE);
-      }
-      const badgeEl = document.getElementById('todayMysteryBadge');
-      if (badgeEl) {
-        const defKey = defaultMysteryForDate(TODAY_KEY);
-        const mName = (MYSTERIES[defKey] && MYSTERIES[defKey].name) || '환희의 신비';
-        badgeEl.textContent = `${weekdayKo(TODAY_KEY)} · ${mName}`;
-      }
-
-      renderSundays();
-      renderRosary();
-      renderPrayers();
-      if (window.CatholicBible) initBibleUI();
-      updateQuickStats();
-      const savedTab = sessionStorage.getItem('catholic_active_tab');
-      if (savedTab) switchTab(savedTab);
-
-      // 오늘 말씀 불러오기 → 주일 전례명 채우기
-      (async function bootMissa() {
-        await showMissaDate(VIEW_DATE, false);
-        refreshSundaysList();
-        renderSundays();
-        updateQuickStats();
-        enrichSundays();
-      })();
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-          const nowDate = seoulDateStr();
-          if (nowDate !== TODAY_KEY) {
-            const wasFollowingToday = (VIEW_DATE === TODAY_KEY);
-            TODAY_KEY = nowDate;
-            refreshSundaysList();
-            renderRosary();
-            if (wasFollowingToday) {
-              showMissaDate(TODAY_KEY, false).then(() => {
-                refreshSundaysList();
-                renderSundays();
-                updateQuickStats();
-              });
-            } else {
-              setMissaDateUI(VIEW_DATE);
-            }
-          }
-        }
-      });
-    })();
     // ── 가톨릭 성경 찾기 (CBCK 공식 73권) ──
     let bibleState = {
       test: 'NT',
@@ -2421,6 +2360,69 @@
         loadCurrentBibleChapter();
       }
     };
+
+
+    // 초기 렌더링
+    (function init() {
+      if (window.initialData) {
+        applyInitialPayload(window.initialData);
+      }
+      // 기기 시계 기준 오늘 날짜로 맞춘다 (서버가 없으므로 앱이 직접 계산)
+      const todayNow = seoulDateStr();
+      if (todayNow) TODAY_KEY = todayNow;
+      VIEW_DATE = TODAY_KEY;
+      refreshSundaysList();
+
+      setMissaDateUI(VIEW_DATE);
+      const dateLabelEl = document.getElementById('todayDateLabel');
+      if (dateLabelEl && window.MissaParser) {
+        dateLabelEl.textContent = MissaParser.formatDateLabel(VIEW_DATE);
+      }
+      const badgeEl = document.getElementById('todayMysteryBadge');
+      if (badgeEl) {
+        const defKey = defaultMysteryForDate(TODAY_KEY);
+        const mName = (MYSTERIES[defKey] && MYSTERIES[defKey].name) || '환희의 신비';
+        badgeEl.textContent = `${weekdayKo(TODAY_KEY)} · ${mName}`;
+      }
+
+      renderSundays();
+      renderRosary();
+      renderPrayers();
+      if (window.CatholicBible) initBibleUI();
+      updateQuickStats();
+      const savedTab = sessionStorage.getItem('catholic_active_tab');
+      if (savedTab) switchTab(savedTab);
+
+      // 오늘 말씀 불러오기 → 주일 전례명 채우기
+      (async function bootMissa() {
+        await showMissaDate(VIEW_DATE, false);
+        refreshSundaysList();
+        renderSundays();
+        updateQuickStats();
+        enrichSundays();
+      })();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          const nowDate = seoulDateStr();
+          if (nowDate !== TODAY_KEY) {
+            const wasFollowingToday = (VIEW_DATE === TODAY_KEY);
+            TODAY_KEY = nowDate;
+            refreshSundaysList();
+            renderRosary();
+            if (wasFollowingToday) {
+              showMissaDate(TODAY_KEY, false).then(() => {
+                refreshSundaysList();
+                renderSundays();
+                updateQuickStats();
+              });
+            } else {
+              setMissaDateUI(VIEW_DATE);
+            }
+          }
+        }
+      });
+    })();
 
   </script>
   <script>
