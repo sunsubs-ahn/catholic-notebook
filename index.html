@@ -217,8 +217,8 @@
     /* 탭 네비게이션 */
     .tab-bar {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
       background: var(--surface-soft);
       padding: 5px;
       border-radius: 16px;
@@ -234,15 +234,16 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 18.5px;
+      font-size: 16px;
       font-weight: 600;
-      padding: 10px 4px;
+      padding: 9px 2px;
       border-radius: 12px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
+      white-space: nowrap;
       transition: background 0.18s ease, color 0.18s ease;
     }
 
@@ -263,6 +264,205 @@
 
     .tab-panel.active {
       display: block;
+    }
+
+    /* 성경 찾기 */
+    .bible-search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bible-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 18px;
+      outline: none;
+    }
+
+    .bible-input:focus {
+      border-color: var(--lavender-ink);
+      background: var(--surface);
+    }
+
+    .bible-test-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .bible-test-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bible-test-btn.active {
+      background: var(--lavender-bg);
+      color: var(--lavender-ink);
+      border-color: var(--lavender-border);
+    }
+
+    .bible-select-row {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bible-select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 17.5px;
+    }
+
+    .bible-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .bible-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .bible-chip:hover {
+      background: var(--sky-bg);
+      color: var(--sky-ink);
+      border-color: var(--sky-border);
+    }
+
+    .bible-keyword-box {
+      background: var(--butter-bg);
+      color: var(--butter-ink);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 17px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bible-chapter-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .bible-chapter-title {
+      font-size: 21px;
+      font-weight: 700;
+      text-align: center;
+      flex: 1;
+    }
+
+    .bible-heading {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--lavender-ink);
+      margin: 16px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--lavender-border);
+    }
+
+    .bible-verse {
+      display: flex;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: var(--reading-size);
+      line-height: 1.65;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .bible-verse:hover {
+      background: var(--surface-soft);
+    }
+
+    .bible-verse.highlight {
+      background: var(--butter-bg);
+      border-left: 3px solid var(--butter-ink);
+    }
+
+    .bible-vnum {
+      flex-shrink: 0;
+      min-width: 24px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--lavender-ink);
+      padding-top: 2px;
+    }
+
+    .bible-vtext {
+      flex: 1;
+      white-space: pre-line;
+    }
+
+    .bible-bm-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      margin-bottom: 8px;
+    }
+
+    .bible-bm-body {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .bible-bm-ref {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--sage-ink);
+    }
+
+    .bible-bm-text {
+      font-size: 16.5px;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .bible-source-note {
+      font-size: 15.5px;
+      color: var(--ink-faint);
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    .bible-source-note a {
+      color: var(--sky-ink);
+      text-decoration: underline;
     }
 
     /* 공통 카드 */
@@ -768,10 +968,13 @@
       </div>
     </section>
 
-    <!-- 4개 메인 탭 -->
+    <!-- 5개 메인 탭 -->
     <nav class="tab-bar" aria-label="메뉴">
       <button class="tab-btn active" data-tab="missa" onclick="switchTab('missa')">
         <span class="t-ico">📖</span><span>매일미사</span>
+      </button>
+      <button class="tab-btn" data-tab="bible" onclick="switchTab('bible')">
+        <span class="t-ico">🔍</span><span>성경찾기</span>
       </button>
       <button class="tab-btn" data-tab="mass" onclick="switchTab('mass')">
         <span class="t-ico">⛪</span><span>주일미사</span>
@@ -920,9 +1123,62 @@
 
       <div class="card" id="prayerListCard"></div>
     </section>
+
+    <!-- 탭 5: 가톨릭 성경 찾기 -->
+    <section id="panel-bible" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">가톨릭 성경 찾기</h2>
+          <span class="tag tag-sky">주교회의 공식 73권</span>
+        </div>
+        <p class="hint-note">한국천주교주교회의 공용 번역본(구약 46권·신약 27권, 제2경전 포함)이에요. 구절을 입력하거나 책·장을 골라 바로 읽어보세요.</p>
+        <div class="bible-search-row">
+          <input type="text" id="bibleSearchInput" class="bible-input" placeholder="예: 마태 5,3-12 · 시편 23 · 사랑" onkeydown="if(event.key==='Enter') runBibleSearch()" />
+          <button class="btn-primary" onclick="runBibleSearch()">찾기</button>
+        </div>
+        <div class="bible-test-toggle">
+          <button type="button" class="bible-test-btn active" id="bibleTestOT" onclick="setBibleTest('OT')">구약 46권</button>
+          <button type="button" class="bible-test-btn" id="bibleTestNT" onclick="setBibleTest('NT')">신약 27권</button>
+        </div>
+        <div class="bible-select-row">
+          <select id="bibleBookSelect" class="bible-select" aria-label="성경 권 선택" onchange="onBibleBookChange()"></select>
+          <select id="bibleChapterSelect" class="bible-select" aria-label="성경 장 선택" onchange="onBibleChapterChange()"></select>
+        </div>
+        <div class="bible-quick-chips">
+          <button type="button" class="bible-chip" onclick="quickBibleRef('시편 23')">시편 23</button>
+          <button type="button" class="bible-chip" onclick="quickBibleRef('마태 5,3-12')">참행복(마태 5)</button>
+          <button type="button" class="bible-chip" onclick="quickBibleRef('1코린 13,4-7')">사랑 찬가(1코린 13)</button>
+          <button type="button" class="bible-chip" onclick="quickBibleRef('요한 3,16')">요한 3,16</button>
+          <button type="button" class="bible-chip" onclick="quickBibleRef('필리 4,6-7')">필리 4,6-7</button>
+          <button type="button" class="bible-chip" onclick="quickBibleRef('집회 48,1-11')">집회 48</button>
+        </div>
+      </div>
+
+      <div id="bibleKeywordBox" style="display:none"></div>
+
+      <div class="card" id="bibleReaderCard">
+        <div class="bible-chapter-nav">
+          <button class="date-step-btn" onclick="stepBibleChapter(-1)" title="이전 장">◀</button>
+          <div class="bible-chapter-title" id="bibleChapterTitle">마태오 복음서 5장</div>
+          <button class="date-step-btn" onclick="stepBibleChapter(1)" title="다음 장">▶</button>
+        </div>
+        <div id="bibleStatus" class="hint-note" style="margin-bottom:8px;">구절을 탭하면 책갈피 저장·복사를 할 수 있어요.</div>
+        <div id="bibleContent"></div>
+        <div class="bible-source-note" id="bibleSourceNote"></div>
+      </div>
+
+      <div class="card" id="bibleBookmarksCard">
+        <div class="card-header">
+          <h2 class="card-title">저장한 구절 (책갈피)</h2>
+          <span class="tag tag-sage" id="bibleBmCount">0개</span>
+        </div>
+        <div id="bibleBookmarksList"></div>
+      </div>
+    </section>
   </div>
 
   <script src="missa-parser.js"></script>
+  <script src="bible-search.js?v=1"></script>
   <script>
     // 오늘 날짜(서울 기준). 서버 없이 단독 APK로 돌기 때문에 기기 시계로 계산한다.
     let TODAY_KEY = (window.MissaParser ? MissaParser.seoulDateStr() : '2026-12-12');
@@ -1836,6 +2092,7 @@
       renderSundays();
       renderRosary();
       renderPrayers();
+      if (window.CatholicBible) initBibleUI();
       updateQuickStats();
       const savedTab = sessionStorage.getItem('catholic_active_tab');
       if (savedTab) switchTab(savedTab);
@@ -1870,6 +2127,301 @@
         }
       });
     })();
+    // ── 가톨릭 성경 찾기 (CBCK 공식 73권) ──
+    let bibleState = {
+      test: 'NT',
+      code: 'Mt',
+      chapter: 5,
+      vStart: null,
+      vEnd: null,
+      loaded: false,
+      lastBlocks: []
+    };
+
+    function initBibleUI() {
+      renderBibleBookSelect();
+      renderBibleBookmarks();
+      updateBibleTitle();
+    }
+
+    function setBibleTest(test) {
+      bibleState.test = test;
+      const books = CatholicBible.BOOKS.filter(b => b.test === test);
+      if (books.length) {
+        bibleState.code = books[0].code;
+        bibleState.chapter = 1;
+        bibleState.vStart = null;
+        bibleState.vEnd = null;
+      }
+      renderBibleBookSelect();
+      loadCurrentBibleChapter();
+    }
+
+    function renderBibleBookSelect() {
+      const otBtn = document.getElementById('bibleTestOT');
+      const ntBtn = document.getElementById('bibleTestNT');
+      if (otBtn) otBtn.classList.toggle('active', bibleState.test === 'OT');
+      if (ntBtn) ntBtn.classList.toggle('active', bibleState.test === 'NT');
+
+      const bookSel = document.getElementById('bibleBookSelect');
+      if (!bookSel) return;
+      const books = CatholicBible.BOOKS.filter(b => b.test === bibleState.test);
+      const groups = {};
+      books.forEach(b => {
+        if (!groups[b.group]) groups[b.group] = [];
+        groups[b.group].push(b);
+      });
+      bookSel.innerHTML = Object.keys(groups).map(g =>
+        `<optgroup label="${escapeHtml(g)}">` +
+        groups[g].map(b =>
+          `<option value="${b.code}" ${b.code === bibleState.code ? 'selected' : ''}>${escapeHtml(b.name)} (${b.abbr})</option>`
+        ).join('') +
+        `</optgroup>`
+      ).join('');
+      renderBibleChapterSelect();
+    }
+
+    function renderBibleChapterSelect() {
+      const chapSel = document.getElementById('bibleChapterSelect');
+      const book = CatholicBible.findBook(bibleState.code);
+      if (!chapSel || !book) return;
+      let opts = '';
+      for (let i = 1; i <= book.chapters; i++) {
+        opts += `<option value="${i}" ${i === bibleState.chapter ? 'selected' : ''}>${i}장</option>`;
+      }
+      chapSel.innerHTML = opts;
+    }
+
+    function updateBibleTitle() {
+      const book = CatholicBible.findBook(bibleState.code);
+      const titleEl = document.getElementById('bibleChapterTitle');
+      if (titleEl && book) {
+        titleEl.textContent = `${book.name} ${bibleState.chapter}장`;
+      }
+    }
+
+    function onBibleBookChange() {
+      const bookSel = document.getElementById('bibleBookSelect');
+      if (!bookSel) return;
+      bibleState.code = bookSel.value;
+      bibleState.chapter = 1;
+      bibleState.vStart = null;
+      bibleState.vEnd = null;
+      renderBibleChapterSelect();
+      loadCurrentBibleChapter();
+    }
+
+    function onBibleChapterChange() {
+      const chapSel = document.getElementById('bibleChapterSelect');
+      if (!chapSel) return;
+      bibleState.chapter = parseInt(chapSel.value, 10) || 1;
+      bibleState.vStart = null;
+      bibleState.vEnd = null;
+      loadCurrentBibleChapter();
+    }
+
+    function stepBibleChapter(delta) {
+      const book = CatholicBible.findBook(bibleState.code);
+      if (!book) return;
+      let next = bibleState.chapter + delta;
+      if (next < 1) {
+        const idx = CatholicBible.BOOKS.findIndex(b => b.code === book.code);
+        if (idx > 0) {
+          const prevBook = CatholicBible.BOOKS[idx - 1];
+          bibleState.code = prevBook.code;
+          bibleState.test = prevBook.test;
+          bibleState.chapter = prevBook.chapters;
+        } else {
+          return;
+        }
+      } else if (next > book.chapters) {
+        const idx = CatholicBible.BOOKS.findIndex(b => b.code === book.code);
+        if (idx < CatholicBible.BOOKS.length - 1) {
+          const nextBook = CatholicBible.BOOKS[idx + 1];
+          bibleState.code = nextBook.code;
+          bibleState.test = nextBook.test;
+          bibleState.chapter = 1;
+        } else {
+          return;
+        }
+      } else {
+        bibleState.chapter = next;
+      }
+      bibleState.vStart = null;
+      bibleState.vEnd = null;
+      renderBibleBookSelect();
+      loadCurrentBibleChapter();
+    }
+
+    function quickBibleRef(ref) {
+      const input = document.getElementById('bibleSearchInput');
+      if (input) input.value = ref;
+      runBibleSearch();
+    }
+
+    function runBibleSearch() {
+      const input = document.getElementById('bibleSearchInput');
+      const kwBox = document.getElementById('bibleKeywordBox');
+      const q = (input ? input.value : '').trim();
+      if (!q) {
+        if (kwBox) kwBox.style.display = 'none';
+        loadCurrentBibleChapter();
+        return;
+      }
+      const parsed = CatholicBible.parseRef(q);
+      if (parsed) {
+        if (kwBox) kwBox.style.display = 'none';
+        bibleState.test = parsed.book.test;
+        bibleState.code = parsed.book.code;
+        bibleState.chapter = parsed.chapter;
+        bibleState.vStart = parsed.vStart;
+        bibleState.vEnd = parsed.vEnd;
+        renderBibleBookSelect();
+        loadCurrentBibleChapter();
+      } else if (kwBox) {
+        kwBox.style.display = 'flex';
+        kwBox.innerHTML =
+          `<div><strong>“${escapeHtml(q)}”</strong> 단어 검색은 한국천주교주교회의(CBCK) 공식 가톨릭 성경 검색 페이지에서 바로 찾으실 수 있어요.</div>` +
+          `<div style="display:flex; gap:8px; flex-wrap:wrap;">` +
+          `<button type="button" class="btn-primary" onclick="copyTextAndOpen('${escapeHtml(q).replace(/'/g, "\\'")}', '${CatholicBible.CBCK_SEARCH_URL}')">단어 복사 + 공식 검색 열기</button>` +
+          `<a class="btn-sm" href="${CatholicBible.CBCK_SEARCH_URL}" target="_blank" rel="noopener" style="text-decoration:none; display:inline-flex; align-items:center;">주교회의 성경 검색 바로가기 ↗</a>` +
+          `</div>`;
+      }
+    }
+
+    function copyTextAndOpen(text, url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      window.open(url, '_blank', 'noopener');
+    }
+
+    async function loadCurrentBibleChapter() {
+      const book = CatholicBible.findBook(bibleState.code);
+      const statusEl = document.getElementById('bibleStatus');
+      const contentEl = document.getElementById('bibleContent');
+      const noteEl = document.getElementById('bibleSourceNote');
+      if (!book || !contentEl) return;
+
+      updateBibleTitle();
+      if (statusEl) statusEl.textContent = '주교회의 공식 성경을 불러오는 중이에요…';
+      contentEl.innerHTML = '';
+
+      const officialUrl = CatholicBible.CBCK_BASE + book.code + '/' + bibleState.chapter;
+      try {
+        const data = await CatholicBible.fetchChapter(book.code, bibleState.chapter);
+        bibleState.loaded = true;
+        bibleState.lastBlocks = data.blocks;
+
+        contentEl.innerHTML = data.blocks.map(blk => {
+          if (blk.type === 'heading') {
+            return `<div class="bible-heading">${escapeHtml(blk.text)}</div>`;
+          }
+          const isHi = bibleState.vStart !== null && blk.num >= bibleState.vStart && blk.num <= (bibleState.vEnd || bibleState.vStart);
+          return `<div class="bible-verse ${isHi ? 'highlight' : ''}" data-v="${blk.num}" onclick="onBibleVerseTap(${blk.num})">` +
+            `<span class="bible-vnum">${blk.num}</span>` +
+            `<span class="bible-vtext">${escapeHtml(blk.text)}</span>` +
+            `</div>`;
+        }).join('');
+
+        if (statusEl) {
+          statusEl.textContent = bibleState.vStart
+            ? `${book.abbr} ${bibleState.chapter},${bibleState.vStart}${bibleState.vEnd && bibleState.vEnd !== bibleState.vStart ? '-' + bibleState.vEnd : ''} 구절을 강조했어요. 절을 누르면 책갈피 저장/복사할 수 있어요.`
+            : '구절을 누르면 책갈피에 저장하거나 복사할 수 있어요.';
+        }
+        if (noteEl) {
+          noteEl.innerHTML = `출처: <a href="${officialUrl}" target="_blank" rel="noopener">한국천주교주교회의 『성경』 ${escapeHtml(book.name)} ${bibleState.chapter}장 ↗</a>`;
+        }
+        if (bibleState.vStart !== null) {
+          const firstHighlightEl = contentEl.querySelector('.bible-verse.highlight');
+          if (firstHighlightEl) firstHighlightEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = '실시간으로 불러오지 못했어요. 아래 공식 페이지 링크에서 바로 보실 수 있어요.';
+        contentEl.innerHTML = `<div style="padding:12px 0;"><a class="btn-primary" href="${officialUrl}" target="_blank" rel="noopener" style="text-decoration:none; display:inline-block;">주교회의 공식 성경 열기 ↗</a></div>`;
+        if (noteEl) noteEl.textContent = '';
+      }
+    }
+
+    function onBibleVerseTap(vnum) {
+      const book = CatholicBible.findBook(bibleState.code);
+      const blk = bibleState.lastBlocks.find(b => b.type === 'verse' && b.num === vnum);
+      if (!book || !blk) return;
+      const ref = `${book.abbr} ${bibleState.chapter},${vnum}`;
+      const full = `${ref} "${blk.text}"`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).catch(() => {});
+      }
+      const list = CatholicBible.loadBookmarks();
+      const exists = list.some(item => item.code === book.code && item.chapter === bibleState.chapter && item.verse === vnum);
+      if (!exists) {
+        list.unshift({
+          id: `${book.code}_${bibleState.chapter}_${vnum}`,
+          code: book.code,
+          ref: ref,
+          chapter: bibleState.chapter,
+          verse: vnum,
+          text: blk.text
+        });
+        CatholicBible.saveBookmarks(list.slice(0, 50));
+        renderBibleBookmarks();
+      }
+      const statusEl = document.getElementById('bibleStatus');
+      if (statusEl) {
+        statusEl.textContent = exists
+          ? `📋 ${ref} 말씀을 복사했어요!`
+          : `⭐ ${ref} 말씀을 책갈피에 저장하고 복사했어요!`;
+      }
+    }
+
+    function renderBibleBookmarks() {
+      const listEl = document.getElementById('bibleBookmarksList');
+      const cntEl = document.getElementById('bibleBmCount');
+      if (!listEl) return;
+      const list = CatholicBible.loadBookmarks();
+      if (cntEl) cntEl.textContent = `${list.length}개`;
+      if (!list.length) {
+        listEl.innerHTML = `<div class="hint-note">아직 저장한 구절이 없어요. 위 말씀에서 원하는 절을 눌러 저장해 보세요.</div>`;
+        return;
+      }
+      listEl.innerHTML = list.map(item =>
+        `<div class="bible-bm-item">` +
+        `<div class="bible-bm-body" onclick="openBibleBookmark('${item.code}', ${item.chapter}, ${item.verse})">` +
+        `<div class="bible-bm-ref">${escapeHtml(item.ref)}</div>` +
+        `<div class="bible-bm-text">${escapeHtml(item.text)}</div>` +
+        `</div>` +
+        `<button type="button" class="btn-sm" onclick="removeBibleBookmark('${item.id}')" title="삭제">삭제</button>` +
+        `</div>`
+      ).join('');
+    }
+
+    function openBibleBookmark(code, chapter, verse) {
+      const book = CatholicBible.findBook(code);
+      if (!book) return;
+      bibleState.test = book.test;
+      bibleState.code = code;
+      bibleState.chapter = chapter;
+      bibleState.vStart = verse;
+      bibleState.vEnd = verse;
+      renderBibleBookSelect();
+      loadCurrentBibleChapter();
+    }
+
+    function removeBibleBookmark(id) {
+      const list = CatholicBible.loadBookmarks().filter(item => item.id !== id);
+      CatholicBible.saveBookmarks(list);
+      renderBibleBookmarks();
+    }
+
+    // 탭 전환 시 성경 탭 최초 진입이면 자동 로드
+    const _origSwitchTab = switchTab;
+    switchTab = function (tabName) {
+      _origSwitchTab(tabName);
+      if (tabName === 'bible' && window.CatholicBible && !bibleState.loaded) {
+        loadCurrentBibleChapter();
+      }
+    };
+
   </script>
   <script>
     if ('serviceWorker' in navigator) {
@@ -1877,8 +2429,6 @@
     }
     if (window.caches) {
       caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
-    });
-      });
     }
   </script>
 </body>
